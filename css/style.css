@@ -1,0 +1,1029 @@
+/* ==========================================================================
+   Estilos — Santuario Estelar: "Siempre Te Esperaré, Marely" ✨
+   Estética: Aurora Nocturna, Cristal Líquido y Oro Rosa
+   ========================================================================== */
+
+:root {
+    --bg-cosmos: #05060f;
+    --glass-bg: rgba(16, 18, 36, 0.62);
+    --glass-border: rgba(255, 255, 255, 0.14);
+    --glass-highlight: rgba(255, 130, 169, 0.25);
+    --rose: #ff6b9d;
+    --rose-soft: #ffb3c6;
+    --gold: #ffd166;
+    --gold-glow: rgba(255, 209, 102, 0.55);
+    --aurora-teal: #5eead4;
+    --text-primary: #f8f7ff;
+    --text-secondary: #cbc8e0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-color: var(--bg-cosmos);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    user-select: none;
+    -webkit-user-select: none;
+    line-height: 1.65;
+}
+
+/* --- CANVAS AURORA Y ESTRELLAS --- */
+#aurora-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   PANTALLA DE BIENVENIDA CINEMATOGRÁFICA
+   ========================================================================== */
+.intro-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: radial-gradient(circle at 50% 45%, rgba(28, 16, 48, 0.92) 0%, rgba(5, 6, 15, 0.98) 100%);
+    backdrop-filter: blur(16px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+    transition: opacity 0.9s ease, visibility 0.9s ease;
+}
+
+.intro-overlay.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.intro-content {
+    max-width: 480px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    animation: float-in 1s ease-out;
+}
+
+@keyframes float-in {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.beacon-ring {
+    width: 106px;
+    height: 106px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 107, 157, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin-bottom: 8px;
+    box-shadow: 0 0 35px rgba(255, 107, 157, 0.35);
+    animation: beacon-pulse 2.4s ease-in-out infinite;
+}
+
+.beacon-ring::after {
+    content: "";
+    position: absolute;
+    inset: -14px;
+    border-radius: 50%;
+    border: 1px dashed rgba(255, 209, 102, 0.45);
+    animation: spin-slow 12s linear infinite;
+}
+
+@keyframes beacon-pulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 25px rgba(255, 107, 157, 0.35); }
+    50% { transform: scale(1.07); box-shadow: 0 0 50px rgba(255, 107, 157, 0.75); }
+}
+
+@keyframes spin-slow {
+    to { transform: rotate(360deg); }
+}
+
+.beacon-core {
+    font-size: 2.6rem;
+    filter: drop-shadow(0 0 12px rgba(255, 107, 157, 0.8));
+}
+
+.intro-whisper {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2rem;
+    color: var(--gold);
+}
+
+.intro-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 6vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    background: linear-gradient(135deg, #ffffff 25%, #ffb3c6 70%, #ffd166 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.intro-sub {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+}
+
+.enter-btn {
+    margin-top: 10px;
+    background: linear-gradient(135deg, #ff5d8f 0%, #ff85a1 100%);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: #fff;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 15px 34px;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(255, 93, 143, 0.5);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    touch-action: manipulation;
+}
+
+.enter-btn:hover, .enter-btn:active {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 15px 40px rgba(255, 93, 143, 0.8);
+}
+
+/* ==========================================================================
+   BARRA SUPERIOR FLOTANTE
+   ========================================================================== */
+.top-bar {
+    position: fixed;
+    top: calc(12px + env(safe-area-inset-top, 0px));
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 28px);
+    max-width: 860px;
+    z-index: 500;
+    background: rgba(12, 14, 28, 0.72);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 40px;
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+}
+
+.brand-tag {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--rose-soft);
+    letter-spacing: 0.5px;
+}
+
+.pulse-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--rose);
+    box-shadow: 0 0 10px var(--rose);
+    animation: dot-blink 1.6s ease-in-out infinite;
+}
+
+@keyframes dot-blink {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+}
+
+.mini-music-btn {
+    background: rgba(255, 107, 157, 0.18);
+    border: 1px solid rgba(255, 107, 157, 0.5);
+    color: #fff;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.25s ease;
+    touch-action: manipulation;
+}
+
+.mini-music-btn.playing {
+    background: rgba(94, 234, 212, 0.2);
+    border-color: var(--aurora-teal);
+    color: var(--aurora-teal);
+    box-shadow: 0 0 14px rgba(94, 234, 212, 0.35);
+}
+
+/* ==========================================================================
+   CONTENEDOR PRINCIPAL Y PANELES DE CRISTAL
+   ========================================================================== */
+.sanctuary-wrapper {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 880px;
+    margin: 0 auto;
+    padding: calc(88px + env(safe-area-inset-top, 0px)) 18px 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 44px;
+}
+
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 36px 28px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.eyebrow-pill {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--gold);
+    background: rgba(255, 209, 102, 0.12);
+    border: 1px solid rgba(255, 209, 102, 0.4);
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+}
+
+.section-header-compact {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.75rem, 5vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: #fff;
+}
+
+.section-sub {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-top: 6px;
+}
+
+/* ==========================================================================
+   1. HERO: EL LATIDO DE MI ESPERA
+   ========================================================================== */
+.hero-card {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 7vw, 3.6rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 14px;
+}
+
+.gold-accent {
+    background: linear-gradient(135deg, #ffd166 0%, #ffb3c6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-lead {
+    font-size: clamp(0.96rem, 2.8vw, 1.1rem);
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin-bottom: 26px;
+}
+
+/* Mockup de Notificación de Espera */
+.waiting-notification-mockup {
+    width: 100%;
+    max-width: 560px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 107, 157, 0.38);
+    border-radius: 18px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    text-align: left;
+    box-shadow: 0 10px 30px rgba(255, 107, 157, 0.15);
+}
+
+.notif-icon {
+    font-size: 1.8rem;
+    background: rgba(255, 107, 157, 0.18);
+    border-radius: 12px;
+    padding: 8px 10px;
+    flex-shrink: 0;
+}
+
+.notif-body {
+    flex: 1;
+}
+
+.notif-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 4px;
+}
+
+.notif-sender {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--rose-soft);
+}
+
+.notif-status {
+    font-size: 0.74rem;
+    color: var(--aurora-teal);
+}
+
+.notif-msg {
+    font-size: 0.92rem;
+    color: #fff;
+    font-style: italic;
+    line-height: 1.45;
+}
+
+/* ==========================================================================
+   2. REPRODUCTOR VINILO CON LETRA SINCRONIZADA
+   ========================================================================== */
+.track-selector {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+}
+
+.track-pill {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: var(--text-secondary);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.84rem;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 24px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    touch-action: manipulation;
+}
+
+.track-pill.active {
+    background: rgba(255, 209, 102, 0.18);
+    border-color: var(--gold);
+    color: var(--gold);
+    box-shadow: 0 0 18px rgba(255, 209, 102, 0.25);
+}
+
+.vinyl-player-layout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 36px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+}
+
+/* Tocadiscos */
+.turntable-box {
+    position: relative;
+    width: 210px;
+    height: 210px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.vinyl-disc {
+    width: 196px;
+    height: 196px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #181822 0%, #09090d 70%, #1d1e2b 100%);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.75), 0 0 25px rgba(255, 107, 157, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    animation: spin-vinyl 6s linear infinite;
+    animation-play-state: paused;
+    border: 2px solid rgba(255, 255, 255, 0.12);
+}
+
+.vinyl-disc.playing {
+    animation-play-state: running;
+}
+
+@keyframes spin-vinyl {
+    to { transform: rotate(360deg); }
+}
+
+.vinyl-grooves {
+    position: absolute;
+    inset: 10px;
+    border-radius: 50%;
+    background: repeating-radial-gradient(
+        circle at center,
+        transparent 0,
+        transparent 4px,
+        rgba(255, 255, 255, 0.04) 5px,
+        transparent 6px
+    );
+    pointer-events: none;
+}
+
+.vinyl-label {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff5d8f 0%, #c9184a 100%);
+    border: 2px solid var(--gold);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    box-shadow: 0 0 15px rgba(255, 93, 143, 0.6);
+}
+
+.vinyl-initials {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--gold);
+}
+
+.vinyl-sub {
+    font-size: 0.58rem;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+/* Aguja / Brazo del Tocadiscos */
+.tonearm {
+    position: absolute;
+    top: -4px;
+    right: 4px;
+    width: 10px;
+    height: 92px;
+    background: linear-gradient(180deg, #e2e8f0, #94a3b8);
+    border-radius: 6px;
+    transform-origin: top center;
+    transform: rotate(-18deg);
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    z-index: 10;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.tonearm::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: -5px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid #fff;
+}
+
+.tonearm.active {
+    transform: rotate(22deg);
+}
+
+/* Controles */
+.player-controls-col {
+    flex: 1;
+    min-width: 250px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+.track-meta {
+    text-align: center;
+}
+
+.track-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--gold);
+}
+
+.track-artist {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+}
+
+/* Ecualizador */
+.visualizer-bars {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 5px;
+    height: 28px;
+}
+
+.visualizer-bars span {
+    width: 4px;
+    height: 6px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, var(--gold), var(--rose));
+    transition: height 0.15s ease;
+}
+
+.visualizer-bars.playing span {
+    animation: eq-bounce 0.6s ease-in-out infinite alternate;
+}
+
+.visualizer-bars.playing span:nth-child(2n) { animation-delay: 0.15s; }
+.visualizer-bars.playing span:nth-child(3n) { animation-delay: 0.3s; }
+.visualizer-bars.playing span:nth-child(4n) { animation-delay: 0.45s; }
+
+@keyframes eq-bounce {
+    0% { height: 6px; opacity: 0.5; }
+    100% { height: 26px; opacity: 1; }
+}
+
+/* Barra de progreso */
+.progress-wrap {
+    width: 100%;
+    max-width: 340px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.time-label {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+.progress-track {
+    flex: 1;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--rose), var(--gold));
+    border-radius: 6px;
+    transition: width 0.25s linear;
+}
+
+.playback-buttons {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.ctrl-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    font-size: 1.05rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    touch-action: manipulation;
+}
+
+.ctrl-btn.play-main {
+    width: 58px;
+    height: 58px;
+    font-size: 1.35rem;
+    background: linear-gradient(135deg, #ff5d8f 0%, #ffb3c6 100%);
+    border-color: #fff;
+    color: #140814;
+    box-shadow: 0 6px 20px rgba(255, 93, 143, 0.55);
+}
+
+.ctrl-btn:hover, .ctrl-btn:active {
+    transform: scale(1.08);
+}
+
+/* Caja de Letra Sincronizada */
+.lyrics-box {
+    background: rgba(8, 10, 22, 0.65);
+    border: 1px solid rgba(255, 209, 102, 0.25);
+    border-radius: 18px;
+    padding: 20px 18px;
+    text-align: center;
+}
+
+.lyrics-badge {
+    font-size: 0.7rem;
+    letter-spacing: 1.8px;
+    color: var(--aurora-teal);
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.lyrics-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 92px;
+    justify-content: center;
+}
+
+.lyric-line {
+    transition: all 0.45s ease;
+}
+
+.lyric-line.past, .lyric-line.upcoming {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.38);
+}
+
+.lyric-line.active {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.3rem, 4vw, 1.7rem);
+    font-weight: 600;
+    font-style: italic;
+    color: var(--gold);
+    text-shadow: 0 0 18px rgba(255, 209, 102, 0.45);
+}
+
+/* ==========================================================================
+   3. LAS DOS PROMESAS DE LA ESPERA
+   ========================================================================== */
+.promises-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.dual-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.promise-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 28px 24px;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.promise-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255, 107, 157, 0.45);
+}
+
+.promise-icon-glow {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: rgba(255, 107, 157, 0.16);
+    border: 1px solid rgba(255, 107, 157, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    box-shadow: 0 0 20px rgba(255, 107, 157, 0.25);
+}
+
+.promise-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.55rem;
+    color: var(--gold);
+}
+
+.promise-card p {
+    font-size: 0.94rem;
+    color: var(--text-secondary);
+}
+
+.promise-card strong {
+    color: var(--rose-soft);
+}
+
+/* ==========================================================================
+   4. CONSTELACIÓN INTERACTIVA DEL CORAZÓN
+   ========================================================================== */
+.constellation-stage {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    height: 290px;
+    margin: 0 auto 22px;
+    background: radial-gradient(circle at 50% 50%, rgba(255, 107, 157, 0.08) 0%, transparent 75%);
+    border-radius: 20px;
+}
+
+.constellation-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+#constellation-heart-lit {
+    stroke-dasharray: 800;
+    stroke-dashoffset: 800;
+    transition: stroke-dashoffset 0.9s ease;
+    filter: drop-shadow(0 0 8px var(--gold));
+}
+
+.star-node {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(16, 18, 36, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1.35rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+    touch-action: manipulation;
+    animation: star-twinkle 2.6s ease-in-out infinite;
+}
+
+@keyframes star-twinkle {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.1); }
+}
+
+.star-node.lit {
+    background: radial-gradient(circle, #ffd166 0%, #ff6b9d 100%);
+    border-color: #fff;
+    color: #140814;
+    box-shadow: 0 0 25px var(--gold), 0 0 40px rgba(255, 107, 157, 0.6);
+    animation: none;
+    transform: translate(-50%, -50%) scale(1.15);
+}
+
+.star-message-viewer {
+    background: rgba(8, 10, 22, 0.72);
+    border: 1px solid rgba(255, 209, 102, 0.3);
+    border-radius: 18px;
+    padding: 22px 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.star-viewer-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--rose-soft);
+}
+
+.star-viewer-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    color: var(--gold);
+    margin: 6px 0;
+}
+
+.star-viewer-text {
+    font-size: 0.94rem;
+    color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   5. LANZA UNA LINTERNA AL CIELO
+   ========================================================================== */
+.lantern-section {
+    text-align: center;
+}
+
+.lantern-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.lantern-launch-btn {
+    background: linear-gradient(135deg, #f59e0b 0%, #f43f5e 100%);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: #fff;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.02rem;
+    font-weight: 700;
+    padding: 15px 30px;
+    border-radius: 50px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 10px 30px rgba(245, 158, 11, 0.45);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    touch-action: manipulation;
+}
+
+.lantern-launch-btn:hover, .lantern-launch-btn:active {
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 14px 38px rgba(244, 63, 94, 0.65);
+}
+
+.lantern-counter-pill {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    background: rgba(255, 255, 255, 0.06);
+    padding: 6px 16px;
+    border-radius: 20px;
+}
+
+.lantern-counter-pill strong {
+    color: var(--gold);
+    margin-left: 4px;
+}
+
+.lantern-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.25rem;
+    color: var(--rose-soft);
+    min-height: 34px;
+}
+
+/* ==========================================================================
+   6. CIERRE Y CONTACTO SIN PRESIONES
+   ========================================================================== */
+.closing-section {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    border-color: rgba(255, 209, 102, 0.35);
+}
+
+.closing-ornament {
+    font-size: 2.5rem;
+    filter: drop-shadow(0 0 15px rgba(255, 93, 143, 0.6));
+}
+
+.closing-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 5vw, 2.6rem);
+    color: var(--gold);
+}
+
+.closing-body {
+    font-size: 0.98rem;
+    color: var(--text-secondary);
+    max-width: 580px;
+}
+
+.closing-body strong {
+    color: #fff;
+}
+
+.signature-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 8px 0;
+}
+
+.sig-sub {
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+.sig-script {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.8rem;
+    color: var(--rose-soft);
+}
+
+.gentle-whatsapp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: rgba(37, 211, 102, 0.16);
+    border: 1px solid #25d366;
+    color: #6ee7b7;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 13px 26px;
+    border-radius: 30px;
+    transition: all 0.25s ease;
+    touch-action: manipulation;
+}
+
+.gentle-whatsapp-btn:hover, .gentle-whatsapp-btn:active {
+    background: #25d366;
+    color: #052e16;
+    box-shadow: 0 8px 25px rgba(37, 211, 102, 0.45);
+    transform: translateY(-2px);
+}
+
+.aurora-footer {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 26px 16px calc(26px + env(safe-area-inset-bottom, 0px));
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.82rem;
+}
+
+/* ==========================================================================
+   RESPONSIVE MÓVIL
+   ========================================================================== */
+@media screen and (max-width: 640px) {
+    .glass-panel {
+        padding: 26px 18px;
+        border-radius: 20px;
+    }
+
+    .sanctuary-wrapper {
+        gap: 30px;
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .vinyl-player-layout {
+        gap: 22px;
+    }
+
+    .turntable-box {
+        width: 180px;
+        height: 180px;
+    }
+
+    .vinyl-disc {
+        width: 168px;
+        height: 168px;
+    }
+
+    .vinyl-label {
+        width: 64px;
+        height: 64px;
+    }
+
+    .tonearm {
+        height: 78px;
+    }
+
+    .constellation-stage {
+        height: 240px;
+    }
+
+    .star-node {
+        width: 38px;
+        height: 38px;
+        font-size: 1.15rem;
+    }
+}

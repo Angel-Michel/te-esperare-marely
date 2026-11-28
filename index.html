@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Siempre Te Esperaré, Marely ✨💖</title>
+    <meta name="description" content="Un espacio estelar hecho con todo mi corazón para ti, Marely. Con música, promesas y la certeza de que siempre te esperaré.">
+    <meta name="theme-color" content="#05060f">
+
+    <!-- Fuentes editoriales románticas -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Lienzo animado: Aurora Boreal, Estrellas, Constelaciones y Linternas Flotantes -->
+    <canvas id="aurora-canvas"></canvas>
+
+    <!-- PANTALLA DE BIENVENIDA CINEMATOGRÁFICA -->
+    <div id="intro-overlay" class="intro-overlay">
+        <div class="intro-content">
+            <div class="beacon-ring">
+                <div class="beacon-core">💖</div>
+            </div>
+            <p class="intro-whisper">Para ti, Marely...</p>
+            <h1 class="intro-headline">Una Luz que Siempre Te Espera</h1>
+            <p class="intro-sub">Sube un poquito el volumen y entra cuando estés lista.</p>
+            <button id="enter-sanctuary-btn" class="enter-btn">
+                <span>✨ Entrar a Tu Espacio ✨</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- BARRA SUPERIOR FLOTANTE -->
+    <header id="top-bar" class="top-bar">
+        <div class="brand-tag">
+            <span class="pulse-dot"></span>
+            <span>Ángel ♥ Marely</span>
+        </div>
+        <button id="mini-music-btn" class="mini-music-btn" aria-label="Reproducir o pausar canción">
+            <span id="mini-music-icon">🎵</span>
+            <span id="mini-music-text">Reproducir</span>
+        </button>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main id="main-sanctuary" class="sanctuary-wrapper">
+
+        <!-- ==========================================================
+             1. HERO: EL LATIDO DE MI ESPERA
+             ========================================================== -->
+        <section class="hero-card glass-panel">
+            <span class="eyebrow-pill">🌌 BAJO TU MISMO CIELO</span>
+            <h1 class="hero-title">Siempre Te Esperaré, <span class="gold-accent">Marely</span></h1>
+            <p class="hero-lead">
+                Hay amores que tienen prisa, y hay amores como el mío, que saben esperar con calma, con respeto y con el corazón lleno de ilusión.
+            </p>
+            <div class="waiting-notification-mockup">
+                <div class="notif-icon">💌</div>
+                <div class="notif-body">
+                    <div class="notif-top">
+                        <span class="notif-sender">Corazón de Ángel</span>
+                        <span class="notif-status">En espera por ti • Ahora</span>
+                    </div>
+                    <p class="notif-msg">"Te esperaré para recibir un mensaje tuyo... y te esperaré el tiempo necesario para poder estar contigo."</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================
+             2. REPRODUCTOR VINILO ROMÁNTICO CON LETRA SINCRONIZADA
+             ========================================================== -->
+        <section class="player-section glass-panel">
+            <div class="section-header-compact">
+                <span class="eyebrow-pill">🎧 NUESTRA CANCIÓN</span>
+                <h2 class="section-title">Melodía Para Recordarte Cuánto Te Amo</h2>
+            </div>
+
+            <!-- Selector de Canciones -->
+            <div class="track-selector">
+                <button class="track-pill active" data-track="0">🎹 Te Esperaré Siempre</button>
+                <button class="track-pill" data-track="1">✨ Bajo Tu Mismo Cielo</button>
+            </div>
+
+            <div class="vinyl-player-layout">
+                <!-- Tocadiscos 3D -->
+                <div class="turntable-box">
+                    <div id="tonearm" class="tonearm"></div>
+                    <div id="vinyl-disc" class="vinyl-disc">
+                        <div class="vinyl-grooves"></div>
+                        <div class="vinyl-label">
+                            <span class="vinyl-initials">Á ♥ M</span>
+                            <span class="vinyl-sub">Para Marely</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Controles y Letra en Vivo -->
+                <div class="player-controls-col">
+                    <div class="track-meta">
+                        <h3 id="track-title" class="track-name">Te Esperaré Siempre</h3>
+                        <p id="track-artist" class="track-artist">Compuesta en el corazón • Para Marely</p>
+                    </div>
+
+                    <!-- Ecualizador visual -->
+                    <div id="visualizer-bars" class="visualizer-bars">
+                        <span></span><span></span><span></span><span></span>
+                        <span></span><span></span><span></span><span></span>
+                        <span></span><span></span><span></span><span></span>
+                    </div>
+
+                    <!-- Barra de Progreso -->
+                    <div class="progress-wrap">
+                        <span id="time-current" class="time-label">0:00</span>
+                        <div class="progress-track">
+                            <div id="song-progress-fill" class="progress-fill"></div>
+                        </div>
+                        <span id="time-total" class="time-label">1:12</span>
+                    </div>
+
+                    <!-- Botones de Reproducción -->
+                    <div class="playback-buttons">
+                        <button id="prev-track-btn" class="ctrl-btn" aria-label="Canción anterior">⏮</button>
+                        <button id="play-pause-btn" class="ctrl-btn play-main" aria-label="Reproducir o pausar">▶</button>
+                        <button id="next-track-btn" class="ctrl-btn" aria-label="Siguiente canción">⏭</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Letra Sincronizada en Vivo -->
+            <div class="lyrics-box">
+                <div class="lyrics-badge">🎤 LETRA AL RITMO DE MI CORAZÓN</div>
+                <div id="lyrics-container" class="lyrics-container">
+                    <p id="lyric-prev" class="lyric-line past">...</p>
+                    <p id="lyric-current" class="lyric-line active">Presiona ▶ para escuchar nuestra canción</p>
+                    <p id="lyric-next" class="lyric-line upcoming">Cada nota lleva tu nombre, Marely...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================
+             3. LAS DOS PROMESAS DE MI ESPERA
+             ========================================================== -->
+        <section class="promises-section">
+            <div class="section-header-compact">
+                <span class="eyebrow-pill">⏳ MI PROMESA SINCERA</span>
+                <h2 class="section-title">Sin Prisas, Aquí Estoy Para Ti</h2>
+            </div>
+
+            <div class="dual-cards-grid">
+                <article class="promise-card glass-panel">
+                    <div class="promise-icon-glow">💬</div>
+                    <h3>Esperaré Tu Mensaje</h3>
+                    <p>
+                        No importa si estás ocupada, si tuviste un día largo o si simplemente necesitas un respiro. Nunca seré una carga para ti. Cada vez que quieras contarme cómo te fue, mandarme un simple <em>"hola"</em> o compartir un pensamiento, <strong>mi chat siempre estará abierto esperándote con la misma sonrisa</strong>.
+                    </p>
+                </article>
+
+                <article class="promise-card glass-panel">
+                    <div class="promise-icon-glow">🫂</div>
+                    <h3>Esperaré Estar Contigo</h3>
+                    <p>
+                        Sé que las cosas más bonitas de la vida requieren paciencia y tiempo. Por ti vale completamente la pena esperar. Sueño con poder estar a tu lado sin relojes ni despedidas rápidas, mirarte de cerquita y recordarte en persona que <strong>te amo y te quiero con todo mi corazón</strong>.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ==========================================================
+             4. CONSTELACIÓN INTERACTIVA DEL CORAZÓN
+             ========================================================== -->
+        <section class="constellation-section glass-panel">
+            <div class="section-header-compact">
+                <span class="eyebrow-pill">🌟 CONSTELACIÓN DE MARELY</span>
+                <h2 class="section-title">Toca Cada Estrella Para Iluminar Nuestro Cielo</h2>
+                <p class="section-sub">Estrellas iluminadas: <strong id="stars-progress-count">0 / 6</strong></p>
+            </div>
+
+            <div class="constellation-stage">
+                <!-- Líneas SVG que unen las estrellas en forma de corazón -->
+                <svg class="constellation-svg" viewBox="0 0 360 280" preserveAspectRatio="xMidYMid meet">
+                    <path id="constellation-heart-path"
+                          d="M180,235 L75,145 L65,75 L125,45 L180,90 L235,45 L295,75 L285,145 Z"
+                          fill="none" stroke="rgba(255, 209, 102, 0.18)" stroke-width="2" stroke-dasharray="6 6" />
+                    <path id="constellation-heart-lit"
+                          d="M180,235 L75,145 L65,75 L125,45 L180,90 L235,45 L295,75 L285,145 Z"
+                          fill="none" stroke="#ffd166" stroke-width="2.5" stroke-linecap="round" />
+                </svg>
+
+                <!-- 6 Estrellas Táctiles ubicadas sobre los vértices -->
+                <button class="star-node" data-star="0" style="left: 18%; top: 26%;" aria-label="Estrella 1">✦</button>
+                <button class="star-node" data-star="1" style="left: 35%; top: 15%;" aria-label="Estrella 2">✦</button>
+                <button class="star-node" data-star="2" style="left: 65%; top: 15%;" aria-label="Estrella 3">✦</button>
+                <button class="star-node" data-star="3" style="left: 82%; top: 26%;" aria-label="Estrella 4">✦</button>
+                <button class="star-node" data-star="4" style="left: 79%; top: 52%;" aria-label="Estrella 5">✦</button>
+                <button class="star-node" data-star="5" style="left: 50%; top: 82%;" aria-label="Estrella 6">✦</button>
+            </div>
+
+            <!-- Visor del mensaje de la estrella tocada -->
+            <div id="star-message-viewer" class="star-message-viewer">
+                <span id="star-viewer-badge" class="star-viewer-badge">✨ TOCA UNA ESTRELLA</span>
+                <h3 id="star-viewer-title" class="star-viewer-title">Cada estrella guarda algo que siento por ti</h3>
+                <p id="star-viewer-text" class="star-viewer-text">Pulsa cualquiera de las 6 estrellas brillantes de arriba para descubrir su mensaje.</p>
+            </div>
+        </section>
+
+        <!-- ==========================================================
+             5. LANZA UNA LINTERNA AL CIELO (DESEO COMPARTIDO)
+             ========================================================== -->
+        <section class="lantern-section glass-panel">
+            <div class="section-header-compact">
+                <span class="eyebrow-pill">🏮 CIELO DE LINTERNAS</span>
+                <h2 class="section-title">Enciende Una Luz Por Nosotros</h2>
+                <p class="section-sub">Cada vez que toques el botón, una linterna volará hacia el cielo llevando un recordatorio de cuánto te amo.</p>
+            </div>
+
+            <div class="lantern-controls">
+                <button id="launch-lantern-btn" class="lantern-launch-btn">
+                    <span class="lantern-btn-icon">🏮</span>
+                    <span>Encender Linterna del Corazón</span>
+                </button>
+                <div class="lantern-counter-pill">
+                    <span>Linternas encendidas por ti:</span>
+                    <strong id="lantern-count">0</strong>
+                </div>
+                <p id="lantern-floating-quote" class="lantern-quote">
+                    "Que cada luz te recuerde que te quiero con todo mi corazón."
+                </p>
+            </div>
+        </section>
+
+        <!-- ==========================================================
+             6. CARTA FINAL Y RESPUESTA SIN PRESIONES
+             ========================================================== -->
+        <section class="closing-section glass-panel">
+            <div class="closing-ornament">🌹</div>
+            <h2 class="closing-heading">Para Recordártelo Hoy y Siempre</h2>
+            <p class="closing-body">
+                Marely, eres una persona extraordinaria y mi corazón ya te eligió. No te pido prisas ni respuestas inmediatas; solo quiero que camines feliz, que cumplas tus sueños y que nunca olvides que aquí tienes a alguien que <strong>te ama, te admira y te espera con todo el corazón</strong>.
+            </p>
+            <div class="signature-block">
+                <span class="sig-sub">Con todo mi amor y paciencia,</span>
+                <span class="sig-script">Ángel 💖</span>
+            </div>
+
+            <a class="gentle-whatsapp-btn"
+               href="https://api.whatsapp.com/send?text=Hola%20Ángel%20✨%20Acabo%20de%20ver%20el%20espacio%20que%20hiciste%20para%20mí%20y%20escuché%20la%20canción...%20💖"
+               target="_blank" rel="noopener noreferrer">
+                <span>💌 Si hoy tienes ganas de hablarme, aquí estoy</span>
+            </a>
+        </section>
+
+    </main>
+
+    <footer class="aurora-footer">
+        <p>Creado exclusivamente para <strong>Marely</strong> • Porque vale la pena esperar por ti ✨</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
