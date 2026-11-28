@@ -754,8 +754,9 @@ html, body {
 .constellation-stage {
     position: relative;
     width: 100%;
-    max-width: 420px;
-    height: 290px;
+    max-width: 400px;
+    aspect-ratio: 360 / 280;
+    height: auto;
     margin: 0 auto 22px;
     background: radial-gradient(circle at 50% 50%, rgba(255, 107, 157, 0.08) 0%, transparent 75%);
     border-radius: 20px;
@@ -980,50 +981,312 @@ html, body {
 }
 
 /* ==========================================================================
-   RESPONSIVE MÓVIL
+   OPTIMIZACIONES COMPLETAS PARA TELÉFONOS MÓVILES Y TABLETS
    ========================================================================== */
-@media screen and (max-width: 640px) {
+
+/* Reglas generales táctiles y rendimiento móvil */
+@media screen and (max-width: 768px) {
+    html, body {
+        -webkit-text-size-adjust: 100%;
+        touch-action: manipulation;
+    }
+
     .glass-panel {
-        padding: 26px 18px;
-        border-radius: 20px;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+    }
+
+    button, a {
+        touch-action: manipulation;
+    }
+}
+
+/* Teléfonos estándar (≤ 640px) */
+@media screen and (max-width: 640px) {
+    .top-bar {
+        width: calc(100% - 20px);
+        padding: 7px 14px;
+    }
+
+    .brand-tag {
+        font-size: 0.82rem;
+    }
+
+    .mini-music-btn {
+        font-size: 0.78rem;
+        padding: 6px 12px;
+        min-height: 34px;
     }
 
     .sanctuary-wrapper {
-        gap: 30px;
-        padding-left: 14px;
-        padding-right: 14px;
+        gap: 24px;
+        padding: calc(74px + env(safe-area-inset-top, 0px)) 12px 44px;
+    }
+
+    .glass-panel {
+        padding: 24px 16px;
+        border-radius: 18px;
+    }
+
+    /* Intro móvil */
+    .beacon-ring {
+        width: 88px;
+        height: 88px;
+    }
+
+    .beacon-core {
+        font-size: 2.2rem;
+    }
+
+    .intro-whisper {
+        font-size: 1.7rem;
+    }
+
+    .enter-btn {
+        width: 100%;
+        max-width: 300px;
+        padding: 14px 22px;
+        font-size: 0.96rem;
+    }
+
+    /* Hero & Notificación */
+    .hero-title {
+        font-size: clamp(1.9rem, 8vw, 2.5rem);
+    }
+
+    .hero-lead {
+        font-size: 0.92rem;
+        margin-bottom: 20px;
+    }
+
+    .waiting-notification-mockup {
+        padding: 14px;
+        gap: 12px;
+        border-radius: 14px;
+    }
+
+    .notif-icon {
+        font-size: 1.4rem;
+        padding: 6px 8px;
+    }
+
+    .notif-msg {
+        font-size: 0.88rem;
+    }
+
+    /* Reproductor Vinilo en móvil */
+    .track-selector {
+        gap: 8px;
+        margin-bottom: 20px;
+    }
+
+    .track-pill {
+        flex: 1 1 auto;
+        text-align: center;
+        font-size: 0.78rem;
+        padding: 9px 10px;
+        min-height: 40px;
     }
 
     .vinyl-player-layout {
-        gap: 22px;
+        flex-direction: column;
+        gap: 18px;
+        margin-bottom: 20px;
     }
 
     .turntable-box {
-        width: 180px;
-        height: 180px;
+        width: 174px;
+        height: 174px;
     }
 
     .vinyl-disc {
-        width: 168px;
-        height: 168px;
+        width: 162px;
+        height: 162px;
     }
 
     .vinyl-label {
-        width: 64px;
-        height: 64px;
+        width: 62px;
+        height: 62px;
     }
 
     .tonearm {
-        height: 78px;
+        height: 76px;
     }
 
+    .player-controls-col {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .track-name {
+        font-size: 1.4rem;
+    }
+
+    .ctrl-btn {
+        width: 46px;
+        height: 46px;
+    }
+
+    .ctrl-btn.play-main {
+        width: 60px;
+        height: 60px;
+    }
+
+    /* Letra sincronizada */
+    .lyrics-box {
+        padding: 16px 12px;
+    }
+
+    .lyric-line.active {
+        font-size: clamp(1.2rem, 5vw, 1.45rem);
+    }
+
+    /* Promesas */
+    .dual-cards-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .promise-card {
+        padding: 22px 18px;
+    }
+
+    .promise-card h3 {
+        font-size: 1.4rem;
+    }
+
+    .promise-card p {
+        font-size: 0.9rem;
+    }
+
+    /* Constelación */
     .constellation-stage {
-        height: 240px;
+        max-width: 100%;
+        margin-bottom: 16px;
     }
 
     .star-node {
-        width: 38px;
-        height: 38px;
+        width: 42px;
+        height: 42px;
+        font-size: 1.25rem;
+    }
+
+    .star-message-viewer {
+        padding: 18px 14px;
+    }
+
+    .star-viewer-title {
+        font-size: 1.35rem;
+    }
+
+    .star-viewer-text {
+        font-size: 0.9rem;
+    }
+
+    /* Linternas & Cierre */
+    .lantern-launch-btn {
+        width: 100%;
+        max-width: 320px;
+        justify-content: center;
+        font-size: 0.95rem;
+        padding: 14px 20px;
+    }
+
+    .lantern-quote {
         font-size: 1.15rem;
+    }
+
+    .closing-body {
+        font-size: 0.92rem;
+    }
+
+    .sig-script {
+        font-size: 2.4rem;
+    }
+
+    .gentle-whatsapp-btn {
+        width: 100%;
+        max-width: 330px;
+        font-size: 0.9rem;
+        padding: 13px 18px;
+        text-align: center;
+    }
+}
+
+/* Teléfonos muy pequeños (≤ 380px, ej. iPhone SE / Android compacto) */
+@media screen and (max-width: 380px) {
+    .glass-panel {
+        padding: 20px 14px;
+    }
+
+    .hero-title {
+        font-size: 1.75rem;
+    }
+
+    .section-title {
+        font-size: 1.55rem;
+    }
+
+    .track-pill {
+        font-size: 0.72rem;
+        padding: 8px 8px;
+    }
+
+    .star-node {
+        width: 36px;
+        height: 36px;
+        font-size: 1.05rem;
+    }
+
+    .waiting-notification-mockup {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .notif-top {
+        justify-content: center;
+    }
+}
+
+/* Modo Horizontal en Teléfonos (Landscape) */
+@media screen and (max-height: 520px) and (orientation: landscape) {
+    .intro-overlay {
+        overflow-y: auto;
+        align-items: flex-start;
+        padding-top: 24px;
+        padding-bottom: 24px;
+    }
+
+    .intro-content {
+        margin: auto;
+        gap: 10px;
+    }
+
+    .beacon-ring {
+        width: 70px;
+        height: 70px;
+    }
+
+    .beacon-core {
+        font-size: 1.8rem;
+    }
+
+    .vinyl-player-layout {
+        flex-direction: row;
+        gap: 24px;
+    }
+
+    .constellation-stage {
+        max-width: 320px;
+    }
+}
+
+/* Áreas seguras para notch (iPhone) y barras de gestos (Android) */
+@supports (padding-top: env(safe-area-inset-top)) {
+    .sanctuary-wrapper {
+        padding-left: max(12px, env(safe-area-inset-left));
+        padding-right: max(12px, env(safe-area-inset-right));
+        padding-bottom: calc(44px + env(safe-area-inset-bottom));
     }
 }
